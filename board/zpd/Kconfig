@@ -1,0 +1,6 @@
+config ZPD_K69V1
+    bool "Support ZPD1203 (k69v1_64_k419, MT6768)"
+    default n
+    help
+      Say Y to build the kaeru payload for the ZPD1203
+      (k69v1_64_k419, MediaTek MT6768).

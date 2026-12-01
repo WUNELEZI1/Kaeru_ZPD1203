@@ -1,0 +1,42 @@
+name: Build ZPD1203
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v5
+
+    - name: Install build dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential gcc-arm-linux-gnueabihf python3-venv
+
+    - name: Install Python tools
+      run: |
+        python3 -m venv .venv
+        . .venv/bin/activate
+        pip install -r utils/requirements.txt
+
+    - name: Build payload
+      run: |
+        . .venv/bin/activate
+        make k69v1_defconfig
+        make -j"$(nproc)"
+        ls -l kaeru stageone
+
+    - name: Upload payload
+      uses: actions/upload-artifact@v4
+      with:
+        name: k69v1-payload
+        path: |
+          kaeru
+          stageone
+        if-no-files-found: error
