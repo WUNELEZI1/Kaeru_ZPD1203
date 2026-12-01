@@ -47,3 +47,7 @@ Dockerfile text
 *.exe binary
 *.out binary
 *.app binary
+
+# Assembly and linker scripts
+*.S text eol=lf
+*.lds.S text eol=lf

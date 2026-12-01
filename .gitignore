@@ -190,3 +190,6 @@ stageone
 
 # Development container metadata
 !.devcontainer/
+
+# ARM assembly sources (case-insensitive filesystems match *.s)
+!*.S
